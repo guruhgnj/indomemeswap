@@ -3,79 +3,139 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IndoMemeSwap - Listing Meme Coin Indonesia</title>
+<title>IndoMemeSwap - Listing Meme Coin Indonesia #1</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0f0f1a;color:white;text-align:center}
-header{padding:20px;display:flex;justify-content:space-between;align-items:center;max-width:1000px;margin:auto}
-.logo{font-size:24px;font-weight:bold;color:#ffcc00}
-.logo span{color:#ff3366}
-.btn{background:#ffcc00;color:black;padding:10px 20px;border-radius:20px;font-weight:bold;text-decoration:none}
-.hero{padding:60px 20px}
-.hero h1{font-size:42px;line-height:1.2}
-.hero h1 span{color:#ffcc00}
-.hero p{margin:20px 0;color:#aaa;font-size:18px}
-.card{background:#1a1a2e;border:1px solid #333;border-radius:15px;padding:20px;margin:15px auto;max-width:500px;text-align:left}
-.card h3{color:#ffcc00}
-.card p{color:#ccc;margin:8px 0;font-size:14px}
-.price{color:#00ff88;font-weight:bold}
-footer{padding:30px;color:#666;font-size:13px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',system-ui,-apple-system,sans-serif}
+body{background:#0b0b1a;color:#fff;max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:90px}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;border:none;font-family:inherit}
+
+/* HEADER */
+header{padding:20px 16px 14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#0b0b1a;z-index:10}
+.logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:900;letter-spacing:-.5px}
+.logo span{width:36px;height:36px;border-radius:50%;background:linear-gradient(#ff0000 50%,#fff 50%);display:block;flex-shrink:0;border:2px solid rgba(255,255,255,.2)}
+.btn-yellow{background:#facc15;color:#000;font-weight:800;padding:11px 18px;border-radius:999px;font-size:14px}
+.btn-yellow:active{transform:scale(.97)}
+
+/* STATS */
+.stats{margin:6px 16px 14px;border:1px solid #2a2a3d;border-radius:14px;padding:14px;display:flex;justify-content:space-between;background:#12121f}
+.stats small{color:#a1a1b5;font-size:12px;display:block;margin-bottom:4px}
+.stats b{font-size:14px}
+.stats .green{color:#34d399}
+
+/* SEARCH */
+.search{margin:0 16px 16px;background:#1a1a2b;border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:10px;border:1px solid #2a2a3d}
+.search input{flex:1;background:transparent;border:none;outline:none;color:#fff;font-size:15px}
+.search input::placeholder{color:#777}
+.filter{background:#2a2a3d;color:#ccc;padding:7px 12px;border-radius:999px;font-size:13px}
+
+/* HERO */
+.hero{margin:0 16px;background:linear-gradient(180deg,#1a1a3d,#131324);border-radius:20px;padding:26px 20px;text-align:center}
+.hero h1{font-size:28px;line-height:1.15;letter-spacing:-.5px}
+.hero p{color:#c7c7d6;font-size:14px;line-height:1.5;margin:14px 0 20px}
+.hero .btn-yellow{font-size:16px;padding:13px 24px;display:inline-block}
+
+/* TRENDING */
+.section{padding:22px 16px 0}
+.section h2{font-size:20px;margin-bottom:14px}
+.card{background:#12121f;border:1px solid #2a2a3d;border-radius:16px;padding:16px;margin-bottom:12px}
+.card-top{display:flex;gap:12px;align-items:center}
+.avatar{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
+.garuda{background:#2a1600;border:2px solid #7c3f00}
+.komodo{background:#052e16;border:2px solid #16a34a}
+.indomie{background:#2a1a00;border:2px solid #f59e0b}
+.card-top h3{font-size:17px}
+.card-top span{color:#9a9aaf;font-size:14px;font-weight:500}
+.chart{margin-left:auto;font-size:28px;color:#34d399}
+.card-mid{display:flex;justify-content:space-between;margin-top:14px;font-size:14px}
+.card-mid b{color:#34d399}
+.card-mid .up{color:#34d399;font-weight:800}
+.card-bottom{margin-top:10px;color:#9a9aaf;font-size:13px}
+.card-bottom b{color:#fff}
+
+/* BOTTOM NAV */
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#12121f;border-top:1px solid #2a2a3d;display:flex;justify-content:space-around;padding:10px 0 14px;border-radius:20px 20px 0 0}
+nav a{text-align:center;font-size:12px;color:#888;display:flex;flex-direction:column;gap:4px;align-items:center}
+nav a.active{color:#facc15}
+nav .plus{width:38px;height:38px;background:#facc15;color:#000;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;margin-top:-18px;border:4px solid #0b0b1a}
 </style>
 </head>
 <body>
+
 <header>
-<div class="logo">🇮🇩 IndoMeme<span>Swap</span></div>
-<a class="btn" id="connectBtn" onclick="connectWallet()">Connect Wallet</a>
+  <div class="logo"><span></span> IndoMemeSwap</div>
+  <button class="btn-yellow" onclick="alert('Connect Wallet - Coming Soon!')">Connect Wallet</button>
 </header>
+
+<div class="stats">
+  <div><small>↗ Total Volume</small><b class="green">Rp 24.5M</b></div>
+  <div><small>🏷 Listed Coins</small><b>32 Coins</b></div>
+  <div><small>👥 Active Traders</small><b>15.2K</b></div>
+</div>
+
+<div class="search">
+  <span>🔍</span>
+  <input id="searchInput" placeholder="Cari meme coin..." onkeyup="filterCoins()">
+  <button class="filter">⚙ Filter</button>
+</div>
+
 <div class="hero">
-<h1>Listing Meme Coin<br><span>Indonesia #1</span></h1>
-<p>Tempat nongkrong & listing meme coin lokal. Murah, Cepat, Transparan.</p>
-<a class="btn" href="#">+ Ajukan Listing Gratis</a>
+  <h1>Listing Meme Coin Indonesia #1</h1>
+  <p>Tempat nongkrong & listing meme coin lokal. Murah, Cepat, Transparan.</p>
+  <a href="https://forms.gle/contoh-form-kamu" target="_blank" class="btn-yellow">+ Ajukan Listing Gratis</a>
 </div>
-<div class="card">
-<h3>🔥 GARUDA INU - $GARUDA</h3>
-<p>Coin kebanggaan Indonesia. Community 12K+</p>
-<p>Harga: <span class="price">Rp 1.234</span> | Naik: +245%</p>
+
+<div class="section">
+  <h2>Trending Meme Coins</h2>
+  <div id="coinList">
+
+    <div class="card coin">
+      <div class="card-top">
+        <div class="avatar garuda">🦅</div>
+        <div><h3>GARUDA INU</h3><span>$GARUDA</span></div>
+        <div class="chart">📈</div>
+      </div>
+      <div class="card-mid"><span>Harga <b>Rp 1.234</b></span><span>Naik <span class="up">↗ +245%</span></span></div>
+      <div class="card-bottom">👥 Community <b>12K+</b></div>
+    </div>
+
+    <div class="card coin">
+      <div class="card-top">
+        <div class="avatar komodo">🦎</div>
+        <div><h3>KOMODO COIN</h3><span>$KOMODO</span></div>
+        <div class="chart">📈</div>
+      </div>
+      <div class="card-mid"><span>Harga <b>Rp 856</b></span><span>Naik <span class="up">↗ +180%</span></span></div>
+      <div class="card-bottom">👥 Holder <b>8.5K</b></div>
+    </div>
+
+    <div class="card coin">
+      <div class="card-top">
+        <div class="avatar indomie">🍜</div>
+        <div><h3>INDOMIE COIN</h3><span>$INDOMIE</span></div>
+        <div class="chart">📈</div>
+      </div>
+      <div class="card-mid"><span>Harga <b>Rp 420</b></span><span>Naik <span class="up">↗ +99%</span></span></div>
+      <div class="card-bottom">👥 Holder <b>6.3K</b></div>
+    </div>
+
+  </div>
 </div>
-<div class="card">
-<h3>🐉 KOMODO COIN - $KOMODO</h3>
-<p>Meme coin dari Pulau Komodo. Holder 8.5K</p>
-<p>Harga: <span class="price">Rp 856</span> | Naik: +180%</p>
-</div>
-<div class="card">
-<h3>🍜 INDOMIE COIN - $INDOMIE</h3>
-<p>Seleraku! Meme coin paling viral di TikTok.</p>
-<p>Harga: <span class="price">Rp 420</span> | Naik: +99%</p>
-</div>
-<footer>© 2026 IndoMemeSwap - Dibuat oleh guruhgnj<br>Website ini masih versi demo</footer> <script>
-async function connectWallet() {
-  const btn = document.getElementById('connectBtn');
-  const status = document.getElementById('walletStatus');
-  const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-  const provider = window.solana;
-  if (!provider || !provider.isPhantom) {
-    if (isMobile) {
-      const url = encodeURIComponent(window.location.href);
-      window.location.href = `https://phantom.app/ul/browse/${url}`;
-      return;
-    } else {
-      alert("Install Phantom dulu bro!");
-      window.open("https://phantom.app/", "_blank");
-      return;
-    }
-  }
-  try {
-    btn.innerText = "Connecting...";
-    const resp = await provider.connect();
-    const address = resp.publicKey.toString();
-    const short = address.slice(0,4) + "..." + address.slice(-4);
-    btn.innerText = "Connected ✓";
-    status.innerText = "Connected: " + address;
-    window.userWallet = address;
-  } catch (err) {
-    btn.innerText = "Connect Wallet";
-    alert("Gagal connect, lu pencet Reject ya?");
-  }
+
+<nav>
+  <a href="#" class="active">🏠<span>Home</span></a>
+  <a href="#">▦<span>Markets</span></a>
+  <a href="#"><div class="plus">+</div><span></span></a>
+  <a href="#">⊕<span>Portfolio</span></a>
+  <a href="#">👤<span>Profile</span></a>
+</nav>
+
+<script>
+function filterCoins(){
+  let q = document.getElementById('searchInput').value.toLowerCase();
+  document.querySelectorAll('.coin').forEach(c=>{
+    c.style.display = c.innerText.toLowerCase().includes(q) ? 'block' : 'none';
+  });
 }
 </script>
 </body>
