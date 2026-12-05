@@ -25,7 +25,8 @@ footer{padding:30px;color:#666;font-size:13px}
 <body>
 <header>
 <div class="logo">🇮🇩 IndoMeme<span>Swap</span></div>
-<a class="btn" href="#">Connect Wallet</a>
+<a class="btn" id="connectBtn" onclick="connectWallet()">Connect Wallet</a>
+<p id="walletStatus" style="color:white; text-align:center;">Belum connect</p> 
 </header>
 <div class="hero">
 <h1>Listing Meme Coin<br><span>Indonesia #1</span></h1>
@@ -47,6 +48,36 @@ footer{padding:30px;color:#666;font-size:13px}
 <p>Seleraku! Meme coin paling viral di TikTok.</p>
 <p>Harga: <span class="price">Rp 420</span> | Naik: +99%</p>
 </div>
-<footer>© 2026 IndoMemeSwap - Dibuat oleh guruhgnj<br>Website ini masih versi demo</footer>
+<footer>© 2026 IndoMemeSwap - Dibuat oleh guruhgnj<br>Website ini masih versi demo</footer> <script>
+async function connectWallet() {
+  const btn = document.getElementById('connectBtn');
+  const status = document.getElementById('walletStatus');
+  const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+  const provider = window.solana;
+  if (!provider || !provider.isPhantom) {
+    if (isMobile) {
+      const url = encodeURIComponent(window.location.href);
+      window.location.href = `https://phantom.app/ul/browse/${url}`;
+      return;
+    } else {
+      alert("Install Phantom dulu bro!");
+      window.open("https://phantom.app/", "_blank");
+      return;
+    }
+  }
+  try {
+    btn.innerText = "Connecting...";
+    const resp = await provider.connect();
+    const address = resp.publicKey.toString();
+    const short = address.slice(0,4) + "..." + address.slice(-4);
+    btn.innerText = short;
+    status.innerText = "Connected: " + address;
+    window.userWallet = address;
+  } catch (err) {
+    btn.innerText = "Connect Wallet";
+    alert("Gagal connect, lu pencet Reject ya?");
+  }
+}
+</script>
 </body>
 </html>
