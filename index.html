@@ -26,7 +26,6 @@ footer{padding:30px;color:#666;font-size:13px}
 <header>
 <div class="logo">🇮🇩 IndoMeme<span>Swap</span></div>
 <a class="btn" id="connectBtn" onclick="connectWallet()">Connect Wallet</a>
-<p id="walletStatus" style="color:white; text-align:center;">Belum connect</p> 
 </header>
 <div class="hero">
 <h1>Listing Meme Coin<br><span>Indonesia #1</span></h1>
@@ -70,7 +69,7 @@ async function connectWallet() {
     const resp = await provider.connect();
     const address = resp.publicKey.toString();
     const short = address.slice(0,4) + "..." + address.slice(-4);
-    btn.innerText = short;
+    btn.innerText = "Connected ✓";
     status.innerText = "Connected: " + address;
     window.userWallet = address;
   } catch (err) {
